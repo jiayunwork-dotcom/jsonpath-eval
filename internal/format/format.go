@@ -3,6 +3,7 @@
 package format
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -21,18 +22,9 @@ const (
 
 // Write outputs results in the specified format.
 func Write(w io.Writer, results []any, mode Mode) error {
-	switch mode {
-	case ModeJSON:
-		return writeJSON(w, results, true)
-	case ModeCompact:
-		return writeJSON(w, results, false)
-	case ModeLines:
-		return writeLines(w, results)
-	case ModeTable:
-		return writeTable(w, results)
-	default:
-		return writeJSON(w, results, true)
-	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	return writeThroughPipeline(ctx, w, results, mode)
 }
 
 func writeJSON(w io.Writer, results []any, pretty bool) error {
