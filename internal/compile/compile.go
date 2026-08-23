@@ -54,6 +54,10 @@ func convertOpenSliceToWildcard(q parser.Query) parser.Query {
 // EstimateCost returns a cost estimate for query evaluation.
 // Higher values indicate potentially more expensive queries.
 func EstimateCost(q parser.Query) int {
+	return costThroughCache(q)
+}
+
+func estimateFresh(q parser.Query) int {
 	cost := 0
 	multiplier := 1
 	for _, seg := range q.Segs {
