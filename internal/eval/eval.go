@@ -46,7 +46,7 @@ func applySeg(seg parser.Segment, cur any) []any {
 	case parser.IndexSeg:
 		return indexOf(cur, s.Index)
 	case parser.SliceSeg:
-		return sliceOf(cur, s.Start, s.End)
+		return sliceThroughBuf(cur, s.Start, s.End)
 	case parser.WildcardSeg:
 		return wildcard(cur)
 	case parser.FilterSeg:
