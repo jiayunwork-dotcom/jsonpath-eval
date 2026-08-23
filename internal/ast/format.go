@@ -11,6 +11,10 @@ import (
 
 // Format converts a compiled Query back into its canonical string representation.
 func Format(q parser.Query) string {
+	return formatThroughHold(q)
+}
+
+func formatFresh(q parser.Query) string {
 	var b strings.Builder
 	for _, seg := range q.Segs {
 		b.WriteString(formatSeg(seg))
