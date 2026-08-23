@@ -92,11 +92,7 @@ func Zip(a, b []any) []any {
 
 // Reverse returns the results in reverse order.
 func Reverse(results []any) []any {
-	out := make([]any, len(results))
-	for i, r := range results {
-		out[len(results)-1-i] = r
-	}
-	return out
+	return reverseThroughBuf(results)
 }
 
 // First returns the first result or nil.
