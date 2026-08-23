@@ -8,6 +8,10 @@ import (
 // Diff compares two JSON documents and generates a minimal patch to transform
 // 'from' into 'to'. Only handles scalar values and flat objects/arrays.
 func Diff(from, to any, basePath string) Patch {
+	return diffThroughHold(from, to, basePath)
+}
+
+func diffFresh(from, to any, basePath string) Patch {
 	var ops Patch
 	diff(from, to, normalizePath(basePath), &ops)
 	return ops
