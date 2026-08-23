@@ -9,6 +9,10 @@ import (
 
 // OptimizeQuery applies optimization passes to a compiled query.
 func OptimizeQuery(q parser.Query) parser.Query {
+	return optimizeThroughCache(q)
+}
+
+func optimizeFresh(q parser.Query) parser.Query {
 	q = eliminateRedundantRoots(q)
 	q = mergeAdjacentChildren(q)
 	q = convertOpenSliceToWildcard(q)

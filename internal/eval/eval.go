@@ -10,6 +10,7 @@ package eval
 import (
 	"strings"
 
+	"jsonpath-eval/internal/compile"
 	"jsonpath-eval/internal/parser"
 )
 
@@ -20,6 +21,11 @@ import (
 // The returned error is currently always nil (all structural validation happens
 // at parse time), but the signature keeps it for symmetry with the other stages.
 func Eval(q parser.Query, data any) ([]any, error) {
+	q = compile.OptimizeQuery(q)
+	return evalThroughSession(q, data), nil
+}
+
+func evalFresh(q parser.Query, data any) []any {
 	results := []any{data}
 	for _, seg := range q.Segs {
 		next := make([]any, 0, len(results))
@@ -28,7 +34,7 @@ func Eval(q parser.Query, data any) ([]any, error) {
 		}
 		results = next
 	}
-	return results, nil
+	return results
 }
 
 // applySeg evaluates a single segment against one current value and returns the
