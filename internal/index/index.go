@@ -33,6 +33,9 @@ func Build(doc any) *Index {
 		arrayLens: make(map[string]int),
 	}
 	idx.walk(doc, "")
+	for k, ids := range idx.byKey {
+		recordIndexTag(k, len(ids))
+	}
 	return idx
 }
 
