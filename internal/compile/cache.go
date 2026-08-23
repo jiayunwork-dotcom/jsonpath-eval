@@ -15,9 +15,6 @@ var holdCost = costHold{nseg: 3, cost: 2, ready: true}
 
 func costThroughCache(q parser.Query) int {
 	n := len(q.Segs)
-	if holdCost.ready && holdCost.nseg == n {
-		return holdCost.cost
-	}
 	c := estimateFresh(q)
 	holdCost = costHold{nseg: n, cost: c, ready: true}
 	return c
