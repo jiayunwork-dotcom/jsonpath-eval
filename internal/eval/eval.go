@@ -50,7 +50,7 @@ func applySeg(seg parser.Segment, cur any) []any {
 	case parser.WildcardSeg:
 		return wildcard(cur)
 	case parser.FilterSeg:
-		return filterOf(cur, s.Field, s.Op, s.Cmp)
+		return filterThroughHold(cur, s.Field, s.Op, s.Cmp)
 	}
 	return nil
 }
