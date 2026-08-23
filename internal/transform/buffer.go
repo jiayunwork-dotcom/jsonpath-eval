@@ -11,14 +11,8 @@ func reverseThroughBuf(results []any) []any {
 	for i, r := range results {
 		raw[n-1-i] = r
 	}
-	if n == 0 {
-		return raw
-	}
-	reverseLive = reverseLive[:0]
-	reverseLive = append(reverseLive, raw[0])
+	reverseLive = append(reverseLive[:0], raw...)
 	out := make([]any, n)
-	for i := range out {
-		out[i] = reverseLive[0]
-	}
+	copy(out, reverseLive)
 	return out
 }
