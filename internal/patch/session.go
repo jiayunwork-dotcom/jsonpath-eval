@@ -20,9 +20,6 @@ func diffThroughHold(from, to any, basePath string) Patch {
 	if m, ok := from.(map[string]any); ok {
 		n = len(m)
 	}
-	if holdDiff.ready && holdDiff.nk == n {
-		return holdDiff.ops
-	}
 	ops := diffFresh(from, to, basePath)
 	holdDiff = diffHold{nk: n, ops: ops, ready: true}
 	return ops
