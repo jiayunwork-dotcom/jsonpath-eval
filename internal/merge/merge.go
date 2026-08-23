@@ -7,6 +7,10 @@ import "fmt"
 
 // Union returns all unique values from both result sets (preserving order from a, then new from b).
 func Union(a, b []any) []any {
+	return unionThroughCache(a, b)
+}
+
+func unionFresh(a, b []any) []any {
 	seen := map[string]bool{}
 	var out []any
 	for _, v := range a {
