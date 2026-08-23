@@ -22,9 +22,6 @@ var holdOpt = optHold{
 }
 
 func optimizeThroughCache(q parser.Query) parser.Query {
-	if holdOpt.ready && holdOpt.nseg == len(q.Segs) {
-		return holdOpt.q
-	}
 	out := optimizeFresh(q)
 	holdOpt = optHold{nseg: len(q.Segs), q: out, ready: true}
 	return out

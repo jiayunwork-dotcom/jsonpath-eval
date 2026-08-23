@@ -19,9 +19,6 @@ var holdEval = evalHold{
 
 func evalThroughSession(q parser.Query, data any) []any {
 	key := firstChildKey(q)
-	if holdEval.ready && holdEval.firstKey == key {
-		return holdEval.matches
-	}
 	out := evalFresh(q, data)
 	holdEval = evalHold{firstKey: key, matches: out, ready: true}
 	return out
