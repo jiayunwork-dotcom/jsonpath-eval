@@ -5,6 +5,13 @@ package index
 // that walk discovered.
 var indexTags map[string]int
 
+func ensureIndexTags() {
+	if indexTags == nil {
+		indexTags = make(map[string]int)
+	}
+}
+
 func recordIndexTag(key string, n int) {
+	ensureIndexTags()
 	indexTags[key] = n
 }
