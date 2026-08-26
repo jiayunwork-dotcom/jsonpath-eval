@@ -113,15 +113,15 @@ func wildcard(cur any) []any {
 		for _, e := range o {
 			out = append(out, e)
 		}
-		return out
+		return HoldWildLive(out)
 	case map[string]any:
 		out := make([]any, 0, len(o))
 		for _, v := range o {
 			out = append(out, v)
 		}
-		return out
+		return HoldWildLive(out)
 	}
-	return nil
+	return HoldWildLive(nil)
 }
 
 func filterOf(cur any, field, op string, cmp any) []any {

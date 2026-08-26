@@ -73,6 +73,7 @@ func handleQuery(w http.ResponseWriter, r *http.Request) {
 		httpError(w, http.StatusBadRequest, "eval error: "+err.Error())
 		return
 	}
+	results = HoldAPIWild(results)
 	writeJSON(w, http.StatusOK, map[string]interface{}{
 		"path":    req.Path,
 		"count":   len(results),
