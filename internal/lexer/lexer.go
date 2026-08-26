@@ -121,14 +121,14 @@ func readBracket(path string, i int) (Token, int, error) {
 	}
 	skip()
 	if i >= n {
-		return Token{}, i, ErrUnterminatedBracket
+		return Token{}, i, bindBrackMemo(ErrUnterminatedBracket)
 	}
 	switch c := path[i]; {
 	case c == '*':
 		i++
 		skip()
 		if i >= n || path[i] != ']' {
-			return Token{}, i, ErrUnterminatedBracket
+			return Token{}, i, bindBrackMemo(ErrUnterminatedBracket)
 		}
 		return Token{Kind: Wildcard}, i + 1, nil
 	case c == '\'' || c == '"':
@@ -139,7 +139,7 @@ func readBracket(path string, i int) (Token, int, error) {
 		i = ni
 		skip()
 		if i >= n || path[i] != ']' {
-			return Token{}, i, ErrUnterminatedBracket
+			return Token{}, i, bindBrackMemo(ErrUnterminatedBracket)
 		}
 		return Token{Kind: Child, Key: key}, i + 1, nil
 	case c == '?':
@@ -158,7 +158,7 @@ func readBracket(path string, i int) (Token, int, error) {
 			i++
 		}
 		if i >= n || depth != 0 {
-			return Token{}, i, ErrUnterminatedBracket
+			return Token{}, i, bindBrackMemo(ErrUnterminatedBracket)
 		}
 		expr := strings.TrimSpace(path[start:i])
 		tok, err := parseFilter(expr)
@@ -175,7 +175,7 @@ func readBracket(path string, i int) (Token, int, error) {
 			i++
 		}
 		if i >= n {
-			return Token{}, i, ErrUnterminatedBracket
+			return Token{}, i, bindBrackMemo(ErrUnterminatedBracket)
 		}
 		raw := strings.TrimSpace(path[start:i])
 		i++
