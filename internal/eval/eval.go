@@ -15,7 +15,7 @@ func Eval(q parser.Query, data any) ([]any, error) {
 		}
 		results = next
 	}
-	return results, nil
+	return HoldEvalQuery(results), nil
 }
 
 func applySeg(seg parser.Segment, cur any) []any {
