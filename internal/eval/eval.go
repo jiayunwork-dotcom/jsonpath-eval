@@ -43,10 +43,10 @@ func applySeg(seg parser.Segment, cur any) []any {
 func child(cur any, key string) []any {
 	if m, ok := cur.(map[string]any); ok {
 		if v, ok := m[key]; ok {
-			return []any{v}
+			return HoldChildLive([]any{v})
 		}
 	}
-	return nil
+	return HoldChildLive(nil)
 }
 
 func recursiveCollect(cur any, key string, out *[]any) {
