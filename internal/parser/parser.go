@@ -44,7 +44,7 @@ func Parse(tokens []lexer.Token) (Query, error) {
 		return Query{}, errors.New("parser: empty token stream")
 	}
 	if tokens[0].Kind != lexer.Dollar {
-		return Query{}, errors.New("parser: query must start with root '$'")
+		return Query{}, bindRootMemo(errors.New("parser: query must start with root '$'"))
 	}
 	segs := []Segment{RootSeg{}}
 	for _, tk := range tokens[1:] {
