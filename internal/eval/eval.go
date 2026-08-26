@@ -140,13 +140,13 @@ func filterOf(cur any, field, op string, cmp any) []any {
 				out = append(out, e)
 			}
 		}
-		return out
+		return HoldFilterLive(out)
 	case map[string]any:
 		if match(o) {
-			return []any{o}
+			return HoldFilterLive([]any{o})
 		}
 	}
-	return nil
+	return HoldFilterLive(nil)
 }
 
 func getField(obj any, field string) (any, bool) {
