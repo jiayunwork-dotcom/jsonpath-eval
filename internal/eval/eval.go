@@ -27,7 +27,7 @@ func applySeg(seg parser.Segment, cur any) []any {
 	case parser.RecursiveSeg:
 		var out []any
 		recursiveCollect(cur, s.Key, &out)
-		return out
+		return HoldRecuLive(out)
 	case parser.IndexSeg:
 		return indexOf(cur, s.Index)
 	case parser.SliceSeg:
