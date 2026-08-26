@@ -141,7 +141,7 @@ func Sum(results []any) float64 {
 			total += n
 		}
 	}
-	return total
+	return HoldSumLive(total)
 }
 
 func Avg(results []any) float64 {
