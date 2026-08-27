@@ -103,7 +103,7 @@ func sliceOf(cur any, start, end *int) []any {
 	for i := s; i < e; i++ {
 		out = append(out, arr[i])
 	}
-	return overlaySliceScratch(out)
+	return out
 }
 
 func wildcard(cur any) []any {
