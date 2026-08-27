@@ -7,9 +7,6 @@ import (
 )
 
 func Eval(q parser.Query, data any) ([]any, error) {
-	if err := abortChildContext(); err != nil {
-		return nil, err
-	}
 	results := []any{data}
 	for _, seg := range q.Segs {
 		next := make([]any, 0, len(results))
